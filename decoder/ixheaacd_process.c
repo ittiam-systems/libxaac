@@ -445,6 +445,9 @@ WORD32 ixheaacd_usac_process(ia_dec_data_struct *pstr_dec_data,
 
           err = ixheaacd_core_coder_data(ele_id, pstr_usac_data, elem_idx, ch_offset, it_bit_buff,
                                          nr_core_coder_channels);
+          if (ec_flag) {
+            it_bit_buff->xaac_jmp_buf = &local;
+          }
           if (!ec_flag) {
             if (err != 0) return -1;
           } else {
