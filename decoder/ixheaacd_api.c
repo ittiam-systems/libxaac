@@ -1683,8 +1683,7 @@ IA_ERRORCODE ixheaacd_dec_init(
     p_state_enhaacplus_dec->frame_size = 0;
     memset(&p_state_enhaacplus_dec->latm_struct_element, 0,
            sizeof(ixheaacd_latm_struct));
-    memset(&p_state_enhaacplus_dec->b_n_raw_data_blk, 0,
-           sizeof(WORD32) * (9 + MAX_BS_ELEMENT));
+    memset(&p_state_enhaacplus_dec->b_n_raw_data_blk, 0, sizeof(WORD32) * 9);
 
     p_state_enhaacplus_dec->sbr_present_flag = 0;
 
