@@ -3463,6 +3463,14 @@ static IA_ERRORCODE iusace_process(ixheaace_api_struct *pstr_api_struct) {
       (padding_bits > 0 && padding_bits < 8) ? (pstr_it_bit_buff->cnt_bits + padding_bits) >> 3
                                              : pstr_it_bit_buff->cnt_bits >> 3;
   pstr_api_struct->pstr_state->i_out_bits = pstr_it_bit_buff->cnt_bits;
+  {
+    WORD32 max_output_bytes = (MAX_CHANNEL_BITS / BYTE_NUMBIT) * pstr_config->channels;
+    if (max_output_bytes <= 0 ||
+        pstr_api_struct->pstr_state->i_out_bytes > max_output_bytes ||
+        (pstr_api_struct->pstr_state->i_out_bits >> 3) >= max_output_bytes) {
+      return IA_EXHEAACE_EXE_FATAL_INVALID_OUT_BYTES;
+    }
+  }
   ixheaace_write_audio_preroll_data(pstr_api_struct, pstr_it_bit_buff);
   pstr_state->str_usac_enc_data.frame_count++;
   pstr_usac_data->usac_independency_flag_count =
