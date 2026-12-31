@@ -1048,8 +1048,8 @@ WORD32 ixheaacd_aac_headerdecode(
       memset(&aac_state_struct->eld_specific_config, 0,
              sizeof(aac_state_struct->eld_specific_config));
 
-      if ((buffer[0] == 'A') && (buffer[1] == 'D') && (buffer[2] == 'I') &&
-          (buffer[3] == 'F')) {
+      if (((header_len - bytes_taken) >= 4) && (buffer[0] == 'A') &&
+          (buffer[1] == 'D') && (buffer[2] == 'I') && (buffer[3] == 'F')) {
         adif.prog_config_present = 0;
         result = ixheaacd_get_adif_header(&adif, handle_bit_buff);
         if (result == 0) {
